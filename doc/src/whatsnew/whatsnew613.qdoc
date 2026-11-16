@@ -55,6 +55,37 @@
 
     \section2 Qt Core Module
     \list
+      \li \l{QCollator} gained the \l{QCollator::}{CollationOption} flags,
+          with \l{QCollator::}{setOptions()} and \l{QCollator::}{options()}
+          to configure several collation settings at once. Besides case
+          sensitivity, ignoring punctuation, and numeric sorting, the new
+          options add diacritic-insensitive and (CJK) width-insensitive
+          comparison, which is useful for search and matching.
+      \li \l{QRangeModel} gained a \l{QRangeModel::}{matchCollator} property.
+          Setting a collator makes \l{QRangeModel::}{match()} compare strings
+          in a locale-aware way, honoring the collator's options.
+      \li \l{QRangeModelAdapter} now has a complete container API, including
+          iterator-based insert(), emplace(), and remove() member functions,
+          making it possible to use many standard library algorithms directly
+          with a QRangeModel.
+      \li \l{QProcess}, \l{QAbstractSocket}, and \l{QLocalSocket} gained
+          overloads of their \c{waitFor...()} functions that take a
+          \l{QDeadlineTimer} instead of a timeout in milliseconds. A
+          \l{QIODevice::waitForReadyRead()}{waitForReadyRead()} overload
+          taking a \l{QDeadlineTimer} was also added to \l{QIODevice}.
+      \li \l{QMimeDatabase} gained \l{QMimeDatabase::}{reload()}, which makes
+          the next query re-read MIME database files that have changed, for
+          instance after installing or removing a MIME type definition.
+      \li \l{QThreadStorage} gained
+          \l{QThreadStorage::clearLocalData()}{clearLocalData()} to reset the
+          data stored for the calling thread.
+      \li \l{QDebug} can now stream \c{std::error_code} and
+          \c{std::error_condition} objects.
+      \li \l{QPointer} and \l{QScopedPointer} gained an \c element_type
+          typedef, aligning them with the standard library smart pointers.
+      \li Added the \l{Qt::Key}{Qt::Key_Assistant},
+          \l{Qt::Key}{Qt::Key_SelectiveScreenshot}, and
+          \l{Qt::Key}{Qt::Key_PerformanceMode} key codes.
     \endlist
 
     \section2 Qt D-Bus Module
@@ -67,6 +98,13 @@
 
     \section2 Qt Graphs Module
     \list
+      \li Added the \l{PolarView} QML type, which plots \l{LineSeries},
+          \l{ScatterSeries}, \l{SplineSeries}, and \l{AreaSeries} on a polar
+          coordinate system, using the X axis as the angular and the Y axis
+          as the radial axis.
+      \li \l[QtGraphs]{QAbstract3DAxis} (\l{Abstract3DAxis} in QML) gained a
+          \l[QtGraphs]{QAbstract3DAxis::visible}{visible} property for hiding
+          individual axes of 3D graphs.
     \endlist
 
     \section2 Qt GRPC Module
@@ -75,6 +113,40 @@
 
     \section2 Qt GUI Module
     \list
+      \li \l{QRhi} gained support for GPU-driven rendering and compute:
+          \l{QRhiCommandBuffer::}{dispatchIndirect()} sources compute work
+          group counts from a buffer, and
+          \l{QRhiCommandBuffer::}{drawIndirectCount()} and
+          \l{QRhiCommandBuffer::}{drawIndexedIndirectCount()} read the number
+          of draw calls from a buffer at execution time. The new
+          \l{QRhiIndirectCommandBuffer}, created with
+          \l{QRhi::}{newIndirectCommandBuffer()}, holds a prerecorded batch of
+          draw commands that can be replayed with a single call. Support is
+          reported by the \l{QRhi::}{DispatchIndirect} and
+          \l{QRhi::}{DrawIndirectCount} feature flags.
+      \li \l{QRhiResourceUpdateBatch} gained
+          \l{QRhiResourceUpdateBatch::}{copyBuffer()} for GPU-side
+          buffer-to-buffer copies, described by
+          \l{QRhiBufferCopyDescription}, and
+          \l{QRhiResourceUpdateBatch::}{clearStorageBuffer()} for filling a
+          storage buffer without transferring data from the CPU.
+      \li \l{QRhiCommandBuffer} gained
+          \l{QRhiCommandBuffer::}{setPushConstants()}, allowing small amounts
+          of shader data to be updated between draw calls without a separate
+          \l{QRhiShaderResourceBindings}. The \l{QRhi::}{PushConstants} feature
+          flag and \l{QRhi::}{MaxPushConstantsSize} resource limit report
+          support.
+      \li \l{QRhi} gained the \l{QRhi::}{FragmentStoresAndAtomics} feature
+          flag for storage buffer writes and atomics in fragment shaders,
+          together with the \l{QRhi::}{MaxVertexStorageBuffers} and
+          \l{QRhi::}{MaxFragmentStorageBuffers} resource limits.
+      \li \l{QAccessible::Attribute} gained the \c PositionInSet and
+          \c SizeOfSet attributes, allowing assistive technologies to
+          announce the position of an element within a set, such as
+          "item 2 of 10".
+      \li \l{QQuaternion} gained \l{QQuaternion::}{fastSlerp()}, a faster
+          spherical linear interpolation that uses approximations for the
+          trigonometric functions.
     \endlist
 
     \section2 Qt HTTP Server Module
@@ -103,18 +175,41 @@
 
     \section2 Qt Lottie Animation Module
     \list
+      \li \l{LottieAnimation} and \l{LottieVectorImageController} gained a
+          \c markers property listing the markers defined in the Lottie file,
+          and \c gotoAndPlay() and \c gotoAndStop() overloads that take a
+          marker name. If a marker has a duration, playback stops
+          automatically at the end of the marked segment.
     \endlist
 
     \section2 Qt MQTT Module
     \list
+      \li \l{QMqttClient} gained a \l{QMqttClient::}{readBufferSize}
+          property that limits how much data the transport buffers before it
+          is processed by the client.
     \endlist
 
     \section2 Qt Multimedia Module
     \list
+      \li The \l{QtMultimedia::}{cameraDevice} QML type gained a
+          \c photoResolutions property listing the resolutions supported for
+          still images, and \l{ImageCapture} gained a \c resolution property
+          to select the resolution of captured images.
     \endlist
 
     \section2 Qt Network Module
     \list
+      \li \l{QHttp2Configuration} gained
+          \l{QHttp2Configuration::}{setMaxHeaderListSize()} and
+          \l{QHttp2Configuration::}{maxHeaderListSize()} to control the
+          \c SETTINGS_MAX_HEADER_LIST_SIZE value advertised to the peer.
+      \li \l{QSslConfiguration} gained
+          \l{QSslConfiguration::}{isSessionResumed()}, which reports whether
+          a TLS session was resumed during the handshake. This is currently
+          only supported by the OpenSSL backend.
+      \li \l{QNetworkAccessManager} gained a
+          \l{QNetworkAccessManager::sendCustomRequest()}{sendCustomRequest()}
+          overload for sending custom requests without a body.
     \endlist
 
     \section2 Qt Network Authorization Module
@@ -147,6 +242,14 @@
 
     \section2 Qt Positioning Module
     \list
+      \li \l{QGeoCoordinate} gained an \l{QGeoCoordiante::AltitudeType} enum
+          and a \l{QGeoCoordinate::}{altitudeType} property, which reports the
+          reference surface from which the altitude is measured.
+      \li \l{QGeoPositionInfoSource} gained
+          \l{QGeoPositionInfoSource::}{preferredAltitudeType} property, which
+          allows to specify the preferred altitude type to be used. The backend
+          tries to respect the choice, but can report the altitude using a
+          different reference surface.
     \endlist
 
     \section2 Qt Print Support Module
@@ -167,6 +270,51 @@
 
     \section2 Qt Quick 3D Module
     \list
+      \li \l{PrincipledMaterial} gained support for several new physically
+          based material layers, matching the corresponding glTF extensions:
+          \list
+            \li Sheen, for the soft highlights characteristic of cloth and
+                fabric, using \l{PrincipledMaterial::}{sheenColor},
+                \l{PrincipledMaterial::}{sheenRoughness}, and the
+                corresponding texture maps.
+            \li Anisotropy, for the stretched highlights of brushed metal or
+                hair, using \l{PrincipledMaterial::}{anisotropyStrength},
+                \l{PrincipledMaterial::}{anisotropyRotation}, and
+                \l{PrincipledMaterial::}{anisotropyMap}.
+            \li Iridescence, for the thin film effect of soap bubbles or oil
+                slicks, using \l{PrincipledMaterial::}{iridescenceFactor} and
+                related properties for the index of refraction and thickness
+                of the film.
+            \li Dispersion, splitting refracted light into color fringes,
+                using \l{PrincipledMaterial::}{dispersion}.
+          \endlist
+          The same parameters are available to \l{CustomMaterial} shaders.
+      \li Added the \l{ProceduralSkyMaterial} QML type to the Helpers module.
+          It renders a gradient sky with a sun disk on the GPU, and can be
+          used as a real-time replacement for
+          \l{ProceduralSkyTextureData}.
+      \li \l{RuntimeLoader} gained the \c materialVariants and
+          \c materialVariant properties, allowing to list and select the
+          material variants defined by a loaded asset, for example glTF
+          assets using the \c KHR_materials_variants extension.
+      \li Added support for compute shaders. The new \l{ComputePass} QML
+          type runs a GLSL compute shader as part of the scene's rendering,
+          after the internal preparation passes and before the main
+          rendering, so that its results are available to the same frame.
+          Each \l{Dispatch} command in its \l{ComputePass::}{commands} list
+          dispatches the shader once. Data is shared between compute passes,
+          \l{CustomMaterial}, and \l{Effect} shaders through two new types:
+          \list
+            \li \l{ShaderImage}, a GPU image that shaders can read and
+                write, declared in the shader with the \c SHADER_IMAGE
+                macro.
+            \li \l{ShaderStorageBuffer}, a GPU buffer that shaders can read
+                or write, declared in the shader with the \c STORAGE_BUFFER
+                macro. Its initial content can be provided from QML with a
+                \l{ShaderStorageBufferData}.
+          \endlist
+          Compute support requires OpenGL 4.3, OpenGL ES 3.1, Vulkan,
+          Metal, or Direct3D.
     \endlist
 
     \section2 Qt Quick 3D Physics Module
@@ -179,6 +327,16 @@
 
     \section2 Qt Quick Controls Module
     \list
+      \li \l{TabBar} gained an \l{TabBar::}{orientation} property, as well
+          as the read-only \l{TabBar::}{horizontal} and
+          \l{TabBar::}{vertical} convenience properties, to support vertical
+          tab bars.
+      \li \l{HorizontalHeaderView} gained the
+          \l{HorizontalHeaderView::}{showSortIndicator} and
+          \l{HorizontalHeaderView::}{sortIndicatorClearable} properties and
+          the \l{HorizontalHeaderView::}{headerClicked()} signal. Together with
+          the new sorting API in \l{TableView}, this enables interactive
+          sorting by clicking on a column header.
     \endlist
 
     \section2 Qt Quick Dialogs Module
@@ -199,6 +357,29 @@
 
     \section2 Qt Quick Module
     \list
+      \li \l{TableView} gained sorting support with the
+          \l{TableView::}{sortingEnabled}, \l{TableView::}{sortColumn}, and
+          \l{TableView::}{sortOrder} properties, and the
+          \l{TableView::}{sortByColumn()} method. Sorting is delegated to the
+          \l{QAbstractItemModel::sort()} implementation of the model.
+      \li \l{PathRectangle} gained a \l{PathRectangle::}{cornerShape}
+          property, and properties for the individual corners, to render
+          corners as rounded, beveled, or as smooth "squircle" curves. A
+          negative radius now produces inverted (concave) corners.
+      \li \l{ShapePath} gained a \l{ShapePath::}{visible} property, allowing
+          individual paths of a \l{Shape} to be hidden without removing them.
+      \li \l{Text} and \l{TextEdit} gained a \c hoveredToolTip property that
+          holds the tool tip of the rich text fragment under the mouse.
+      \li The \l{Screen} attached type gained the \c geometry,
+          \c availableGeometry, \c desktopGeometry, and
+          \c availableDesktopGeometry properties.
+      \li The \l{Accessible} attached type gained a \c levelAttribute
+          property, for example to distinguish between different levels of
+          headings.
+      \li \l{QQuickGraphicsDevice} gained a
+          \l{QQuickGraphicsDevice::fromDeviceObjects()}{fromDeviceObjects()}
+          overload for Vulkan that takes queue creation flags, enabling the
+          use of a queue with non-zero \c VkDeviceQueueCreateFlags.
     \endlist
 
     \section2 Qt Quick Test Module
@@ -227,6 +408,11 @@
 
     \section2 Qt Serial Bus Module
     \list
+      \li \l{QCanBusDevice} gained
+          \l{QCanBusDevice::}{setReceiveQueueLimit()} and
+          \l{QCanBusDevice::}{receiveQueueLimit()} to bound the number of
+          frames held in the receive queue. Dropped frames are reported with
+          the new \l{QCanBusDevice::}{ReceiveQueueOverflowError}.
     \endlist
 
     \section2 Qt Serial Port Module
@@ -243,6 +429,9 @@
 
     \section2 Qt Sql Module
     \list
+      \li Added the \l{QSqlDriver::DbmsType}{FirebirdSQL} database type for
+          the new dedicated Firebird driver (\c QFIREBIRD), which uses
+          Firebird's object-oriented C++ API.
     \endlist
 
     \section2 Qt SVG Module
@@ -255,6 +444,10 @@
 
     \section2 Qt Test Module
     \list
+      \li Added the \l{QEventSpy} class, which records the events delivered
+          to an object, so that tests can verify event delivery. Events can be
+          filtered by type or with a custom filter function, and recorded
+          events can be inspected as copies of the original events.
     \endlist
 
     \section2 Qt UI Tools Module
@@ -263,6 +456,9 @@
 
     \section2 Qt VirtualKeyboard Module
     \list
+      \li \l{VirtualKeyboardSettings} gained a \c screenName property to
+          select the screen on which the desktop virtual keyboard is shown in
+          multi-screen setups.
     \endlist
 
     \section2 Qt VNC Server Module
@@ -295,6 +491,9 @@
 
     \section2 Qt Widgets Module
     \list
+      \li \l{QToolTip} gained a \l{QToolTip::showText()}{showText()}
+          overload that takes the display time as
+          \c{std::chrono::milliseconds}.
     \endlist
 
     \section2 Qt XML Module
@@ -328,6 +527,13 @@
     \section2 Build System Changes
 
     \list
+      \li Added the \l{cmake-target-property-QT_WINDOWS_APP_SEGMENT_HEAP}
+          {QT_WINDOWS_APP_SEGMENT_HEAP} target property to opt Windows
+          applications into the Segment Heap through the generated
+          application manifest.
+      \li \l{qt_add_shaders} gained the \c MSLARGUMENTBUFFERS option to
+          generate Metal shader variants that access textures and samplers
+          through argument buffers, as needed for indirect draws with Metal.
     \endlist
 
     \section2 Desktop Platforms
