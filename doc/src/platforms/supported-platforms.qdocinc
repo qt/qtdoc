@@ -221,7 +221,7 @@ combinations.
     \row \li NXP \li i.MX 8M Plus LPDDR4 EVK \li Yocto 5.0 \li \l{Boot to Qt} \li Qt Group
     \row \li Qualcomm \li SA8155P \li INTEGRITY 19.03 \li \l{Qt for INTEGRITY} \li Qt Group
     \row \li Raspberry Pi \li Raspberry Pi 4 64-bit \li Yocto 5.0 \li \l{Boot to Qt} \li Qt Group
-    \row \li ST \li STM32MP15 Discovery \li Yocto 4.0 \li \l{Boot to Qt} \li Qt Group
+    \row \li ST \li STM32MP15 Discovery \li Yocto 5.0 \li \l{Boot to Qt} \li Qt Group
     \row \li TI \li SK-AM62 \li Yocto 5.0 \li \l{Boot to Qt} \li Qt Group
     \row \li Toradex \li Colibri iMX6 ULL \li Yocto 5.0 \li \l{Boot to Qt} \li Qt Group
 \endtable
@@ -248,7 +248,7 @@ combinations.
     \row \li NXP \li i.MX 8QuadXPlus MEK \li Yocto 5.0 \li \l{Boot to Qt} \li Qt Group
     \row \li NXP \li i.MX 95** \li Yocto 5.0 \li \l{Boot to Qt} \li Qt Group
     \row \li Qualcomm \li Robotics RB5 Development Kit \li Yocto 5.0 \li \l{Boot to Qt} \li Qt Group
-    \row \li ST \li STM32MP15 Evaluation \li Yocto 4.0 \li \l{Boot to Qt} \li Qt Group
+    \row \li ST \li STM32MP15 Evaluation \li Yocto 5.0 \li \l{Boot to Qt} \li Qt Group
     \row \li StarFive \li VisionFive 2 \li Yocto 5.0 \li \l{Boot to Qt} \li Qt Group
     \row \li TI \li SK-AM69 \li Yocto 5.0 \li \l{Boot to Qt} \li Qt Group
     \row \li Toradex \li Apalis iMX8 \li Yocto 5.0 \li \l{Boot to Qt} \li Qt Group
@@ -295,9 +295,20 @@ documentation.
     \li
     \li
     \li \l{Qt for MCUs}
-    \row \li VxWorks
-    \li \c armv7 (i.mx6), \c x86_64 (Intel SkyLake)
+    \row \li VxWorks 24.03
     \li
+        \list
+            \li \c armv7 (i.mx6)
+        \endlist
+    \li Clang version 17.0.6.1
+    \li \l{Qt for VxWorks}
+    \row \li VxWorks 25.03
+    \li
+        \list
+            \li \c armv7 (i.mx6)
+            \li \c x86_64 (Intel SkyLake, Intel KabyLake with Intel GPU)
+        \endlist
+    \li Clang version 17.0.6.3
     \li \l{Qt for VxWorks}
     \row \li Bare metal
     \li
