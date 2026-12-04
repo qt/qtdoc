@@ -242,14 +242,14 @@
 
     \section2 Qt Positioning Module
     \list
-      \li \l{QGeoCoordinate} gained an \l{QGeoCoordiante::AltitudeType} enum
+      \li \l{QGeoCoordinate} gained an \l{QGeoCoordinate::AltitudeType} enum
           and a \l{QGeoCoordinate::}{altitudeType} property, which reports the
           reference surface from which the altitude is measured.
-      \li \l{QGeoPositionInfoSource} gained
+      \li \l{QGeoPositionInfoSource} gained a
           \l{QGeoPositionInfoSource::}{preferredAltitudeType} property, which
-          allows to specify the preferred altitude type to be used. The backend
-          tries to respect the choice, but can report the altitude using a
-          different reference surface.
+          specifies the preferred altitude type. The backend tries to respect
+          the choice, but can report the altitude using a different reference
+          surface.
     \endlist
 
     \section2 Qt Print Support Module
@@ -294,7 +294,7 @@
           used as a real-time replacement for
           \l{ProceduralSkyTextureData}.
       \li \l{RuntimeLoader} gained the \c materialVariants and
-          \c materialVariant properties, allowing to list and select the
+          \c materialVariant properties, which list and select the
           material variants defined by a loaded asset, for example glTF
           assets using the \c KHR_materials_variants extension.
       \li Added support for compute shaders. The new \l{ComputePass} QML
@@ -427,7 +427,7 @@
     \list
     \endlist
 
-    \section2 Qt Sql Module
+    \section2 Qt SQL Module
     \list
       \li Added the \l{QSqlDriver::DbmsType}{FirebirdSQL} database type for
           the new dedicated Firebird driver (\c QFIREBIRD), which uses
