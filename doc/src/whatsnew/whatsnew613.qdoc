@@ -39,6 +39,29 @@
 
     \section2 Qt Canvas Painter Module
     \list
+      \li \l{QCanvasCustomBrush} (Technology Preview) saw a big update and
+          is not API compatible with Qt 6.12. It now supports named
+          uniforms, up to four textures, and animation control. The new
+          \l{qt_add_canvas_brush}{qt_add_canvas_brush()} CMake command
+          builds the shaders of a brush into a brush file, and can generate
+          a QCanvasCustomBrush subclass with setters for the uniforms.
+          Brush shaders also get the distance and direction along strokes,
+          for drawing patterns and animations that follow the stroke. See
+          \l{Custom Brushes} and the \l{Qt Canvas Painter - Orbit Example}
+          {Orbit example}.
+      \li Custom brushes can also be used in Canvas2D with
+          \l{Canvas2DContext::createCustomBrush()}{createCustomBrush()},
+          which returns a \l{custombrush2d} value.
+      \li Dashed strokes are supported with
+          \l{QCanvasPainter::setLineDash()} and
+          \l{QCanvasPainter::setLineDashOffset()}, and in Canvas2D with
+          \l{Canvas2DContext::setLineDash()}{setLineDash()} and
+          \l{Canvas2DContext::lineDashOffset}{lineDashOffset}, matching the
+          HTML canvas.
+      \li \l{QCanvasPainterItem} and \l{Canvas2D} gained a
+          \l{QCanvasPainterItem::textureSize}{textureSize} property for
+          painting into a texture of a given pixel size, so that the content
+          can stay sharp when an ancestor item scales it up.
     \endlist
 
     \section2 Qt Charts Module
