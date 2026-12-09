@@ -142,8 +142,8 @@ ApplicationWindow {
         }
 
         DirectionalLight {
-            color: Qt.rgba(1.0, 1.0, 0.95, 1.0)
-            ambientColor: Qt.rgba(0.5, 0.45, 0.45, 1.0)
+            color: Color.rgba(1.0, 1.0, 0.95, 1.0)
+            ambientColor: Color.rgba(0.5, 0.45, 0.45, 1.0)
             rotation: Quaternion.fromEulerAngles(-10, -45, 0)
         }
 

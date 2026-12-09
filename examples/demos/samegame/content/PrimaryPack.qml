@@ -15,7 +15,7 @@ Item {
         z: 0
         ImageParticle {
             groups: ["yellowspots"]
-            color: Qt.darker("yellow");//Actually want desaturated...
+            color: Color.darker("yellow", 2.0);//Actually want desaturated...
             system: container.particleSystem
             source: "gfx/particle-paint.png"
             colorVariation: 0.2
@@ -25,7 +25,7 @@ Item {
         ImageParticle {
             groups: ["redspots"]
             system: container.particleSystem
-            color: Qt.darker("red");//Actually want desaturated...
+            color: Color.darker("red", 2.0);//Actually want desaturated...
             source: "gfx/particle-paint.png"
             colorVariation: 0.2
             alpha: 0.2
@@ -34,7 +34,7 @@ Item {
         ImageParticle {
             groups: ["greenspots"]
             system: container.particleSystem
-            color: Qt.darker("green");//Actually want desaturated...
+            color: Color.darker("green", 2.0);//Actually want desaturated...
             source: "gfx/particle-paint.png"
             colorVariation: 0.2
             alpha: 0.2
@@ -43,7 +43,7 @@ Item {
         ImageParticle {
             groups: ["bluespots"]
             system: container.particleSystem
-            color: Qt.darker("blue");//Actually want desaturated...
+            color: Color.darker("blue", 2.0);//Actually want desaturated...
             source: "gfx/particle-paint.png"
             colorVariation: 0.2
             alpha: 0.2
@@ -53,7 +53,7 @@ Item {
     ImageParticle {
         groups: ["yellow"]
         system: container.particleSystem
-        color: Qt.darker("yellow");//Actually want desaturated...
+        color: Color.darker("yellow", 2.0);//Actually want desaturated...
         source: "gfx/particle-brick.png"
         colorVariation: 0.4
         alpha: 0.1
@@ -61,7 +61,7 @@ Item {
     ImageParticle {
         groups: ["red"]
         system: container.particleSystem
-        color: Qt.darker("red");//Actually want desaturated...
+        color: Color.darker("red", 2.0);//Actually want desaturated...
         source: "gfx/particle-brick.png"
         colorVariation: 0.4
         alpha: 0.1
@@ -69,7 +69,7 @@ Item {
     ImageParticle {
         groups: ["green"]
         system: container.particleSystem
-        color: Qt.darker("green");//Actually want desaturated...
+        color: Color.darker("green", 2.0);//Actually want desaturated...
         source: "gfx/particle-brick.png"
         colorVariation: 0.4
         alpha: 0.1
@@ -77,7 +77,7 @@ Item {
     ImageParticle {
         groups: ["blue"]
         system: container.particleSystem
-        color: Qt.darker("blue");//Actually want desaturated...
+        color: Color.darker("blue", 2.0);//Actually want desaturated...
         source: "gfx/particle-brick.png"
         colorVariation: 0.4
         alpha: 0.1

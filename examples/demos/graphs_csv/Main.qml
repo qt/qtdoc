@@ -8,6 +8,8 @@ import QtQuick.Controls
 import QtQuick.Controls.Basic
 import QtQml.Models
 import QtGraphs
+// QtGraphs' Color type shadows the Color singleton from QtQuick.
+import QtQuick as QQ
 import qtgraphscsv
 
 Window {
@@ -75,10 +77,10 @@ Window {
         Component.onCompleted: {
             // Generate more colors for the series
             for (let i = 0; i < mainWindow.seriesBaseColors.length; ++i) {
-                mainWindow.allSeriesColors[i + 8] = Qt.lighter(mainWindow.seriesBaseColors[i]);
-                mainWindow.allSeriesColors[i + 16] = Qt.darker(mainWindow.seriesBaseColors[i]);
-                mainWindow.allSeriesColors[i + 24] = Qt.lighter(Qt.lighter(mainWindow.seriesBaseColors[i]));
-                mainWindow.allSeriesColors[i + 32] = Qt.darker(Qt.darker(mainWindow.seriesBaseColors[i]));
+                mainWindow.allSeriesColors[i + 8] = QQ.Color.lighter(mainWindow.seriesBaseColors[i], 1.5);
+                mainWindow.allSeriesColors[i + 16] = QQ.Color.darker(mainWindow.seriesBaseColors[i], 2.0);
+                mainWindow.allSeriesColors[i + 24] = QQ.Color.lighter(QQ.Color.lighter(mainWindow.seriesBaseColors[i], 1.5), 1.5);
+                mainWindow.allSeriesColors[i + 32] = QQ.Color.darker(QQ.Color.darker(mainWindow.seriesBaseColors[i], 2.0), 2.0);
             }
             graphsDarkTheme.seriesColors = mainWindow.allSeriesColors;
             graphsLightTheme.seriesColors = mainWindow.allSeriesColors;

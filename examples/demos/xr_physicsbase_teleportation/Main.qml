@@ -218,7 +218,7 @@ XrView {
             if (campFire1.isOn && campFire2.isOn &&
                     campFire3.isOn && campFire4.isOn) {
                 campFire1.fireColor = "white"
-                campFire1.lightColor = Qt.lighter("orange", 1.5)
+                campFire1.lightColor = Color.lighter("orange", 1.5)
                 enemy.run = true
             }else {
                 campFire1.fireColor = "orange"
@@ -314,7 +314,7 @@ XrView {
 
                     fieldEncounterTime = Math.min(Math.max(fieldEncounterTime, 0), 1.)
 
-                    field.baseColor = Qt.darker("white", Math.exp(fieldEncounterTime))
+                    field.baseColor = Color.darker("white", Math.exp(fieldEncounterTime))
                 }
 
                 let enemyToTargetDir = target.minus(enemy.scenePosition).normalized().times(enemyMovementSpeed)

@@ -24,7 +24,7 @@ Popup {
     function createNewColor() {
         newColor = true
         colorNameField.text = "cute green"
-        currentColor = Qt.color("#41cd52")
+        currentColor = Color.fromString("#41cd52")
         colorPantoneField.text = "PMS 802C"
         colorDialog.selectedColor = currentColor
         open()
@@ -33,7 +33,7 @@ Popup {
     function updateColor(data) {
         newColor = false
         colorNameField.text = data.name
-        currentColor = Qt.color(data.color)
+        currentColor = Color.fromString(data.color)
         colorPantoneField.text = data.pantone_value
         colorId = data.id
         colorDialog.selectedColor = currentColor
@@ -44,7 +44,7 @@ Popup {
         id: colorDialog
         title: qsTr("Choose a color")
         onAccepted: {
-            colorEditor.currentColor = Qt.color(colorDialog.selectedColor)
+            colorEditor.currentColor = colorDialog.selectedColor
             colorDialog.close()
         }
         onRejected: {

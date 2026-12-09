@@ -43,7 +43,7 @@ RoundButton {
 
     function getIconColor() {
         if (button.dimmable && button.dimmed)
-            return Qt.darker(backspaceRedColor);
+            return Color.darker(backspaceRedColor, 2.0);
         if (button.pressed)
             return backgroundColor;
         return backspaceRedColor;

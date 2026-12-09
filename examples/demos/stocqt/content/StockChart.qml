@@ -1,7 +1,9 @@
 // Copyright (C) 2023 The Qt Company Ltd.
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR BSD-3-Clause
-import QtQuick 6.5
+import QtQuick
 import QtGraphs
+// QtGraphs' Color type shadows the Color singleton from QtQuick.
+import QtQuick as QQ
 import StocQt
 
 Rectangle {
@@ -140,7 +142,7 @@ Rectangle {
             theme: GraphsTheme.Theme.QtGreen
             backgroundColor: "#101010"
             backgroundVisible: false
-            grid.mainColor: Qt.rgba(0.2,0.2,0.2,1)
+            grid.mainColor: QQ.Color.rgba(0.2, 0.2, 0.2, 1)
             labelTextColor: "white"
             labelBackgroundColor: "black"
             labelFont.pointSize: 9
@@ -234,7 +236,7 @@ Rectangle {
             theme: GraphsTheme.Theme.QtGreen
             backgroundColor: "#101010"
             backgroundVisible: false
-            grid.mainColor: Qt.rgba(0.2,0.2,0.2,1)
+            grid.mainColor: QQ.Color.rgba(0.2, 0.2, 0.2, 1)
             labelTextColor: "white"
             labelBackgroundColor: "black"
             labelFont.pointSize: 9
@@ -282,7 +284,7 @@ Rectangle {
             theme: GraphsTheme.Theme.QtGreen
             backgroundColor: "#101010"
             backgroundVisible: false
-            grid.mainColor: Qt.rgba(0.2,0.2,0.2,1)
+            grid.mainColor: QQ.Color.rgba(0.2, 0.2, 0.2, 1)
             labelTextColor: "white"
             labelBackgroundColor: "black"
             labelFont.pointSize: 9
