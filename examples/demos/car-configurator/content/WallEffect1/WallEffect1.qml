@@ -26,13 +26,13 @@ Item {
     // Amount of texture scale vertically.
     property real cloudsYScale: 1
     // Color fading used in clouds horizon.
-    property color cloudsHorizonColor: Qt.rgba(1, 0.413962, 0, 1)
+    property color cloudsHorizonColor: Color.rgba(1, 0.413962, 0, 1)
     // The size of cloud horizon glow.
     property real cloudsHorizonGlowSize: 0.637534
     // The color for clouds.
-    property color cloudsColor: Qt.rgba(1, 1, 1, 1)
+    property color cloudsColor: Color.rgba(1, 1, 1, 1)
     // The base color of sky behind the clouds.
-    property color cloudsSkyColor: Qt.rgba(0.2, 0.4, 0.8, 1)
+    property color cloudsSkyColor: Color.rgba(0.2, 0.4, 0.8, 1)
     // This property adjusts the thickness/amount of the clouds
     property real cloudsThickness: 0.5
     // This property adjusts the brightness of the clouds

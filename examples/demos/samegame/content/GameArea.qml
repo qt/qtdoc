@@ -32,10 +32,10 @@ Item {
     signal puzzleLost //Since root is tracking the puzzle progress
     function showPuzzleEnd (won) {
         if (won) {
-            smokeParticle.color = Qt.rgba(0,1,0,0);
+            smokeParticle.color = Color.rgba(0,1,0,0);
             puzzleWin.play();
         } else {
-            smokeParticle.color = Qt.rgba(1,0,0,0);
+            smokeParticle.color = Color.rgba(1,0,0,0);
             puzzleFail.play();
             puzzleLost();
         }

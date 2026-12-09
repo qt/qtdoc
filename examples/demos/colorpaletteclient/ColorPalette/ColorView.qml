@@ -200,7 +200,7 @@ Rectangle {
                        ShapePath {
                            strokeWidth: 0
                            fillColor: root.palette.highlight
-                           strokeColor: Qt.darker(root.palette.highlight, 1.3)
+                           strokeColor: Color.darker(root.palette.highlight, 1.3)
                            startX: 5; startY: 0
                            PathLine { x: 5 + text.width + 6; y: 0 }
                            PathArc { x: 10 + text.width + 6; y: 5; radiusX: 5; radiusY: 5}

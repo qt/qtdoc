@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR BSD-3-Clause
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls 2.15
+import QtQuick.Controls
 import StocQt
 
 Rectangle {
@@ -132,7 +132,7 @@ Rectangle {
     Rectangle {
         id: dimmer
         anchors.fill: parent
-        color: Qt.rgba(0,0,0,0.8)
+        color: Color.rgba(0,0,0,0.8)
         visible: false
     }
 }

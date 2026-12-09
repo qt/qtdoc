@@ -37,7 +37,7 @@ RoundButton {
 
     function getTextColor() {
         if (button.dimmable && button.dimmed)
-            return Qt.darker(textColor);
+            return Color.darker(textColor, 2.0);
         if (button.pressed)
             return backgroundColor;
         if (button.hovered)

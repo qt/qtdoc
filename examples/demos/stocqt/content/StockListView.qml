@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR BSD-3-Clause
 pragma ComponentBehavior: Bound
 
-import QtQuick 6.5
+import QtQuick
 import "components"
 import content
 import StocQt
