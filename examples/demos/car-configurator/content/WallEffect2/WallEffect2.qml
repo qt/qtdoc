@@ -14,7 +14,7 @@ Item {
     property real animatedTime: frameAnimation.elapsedTime
 
     // Color used as a basis for the plasma effect.
-    property color plasmaColors: Qt.rgba(1, 1, 0, 0.615503)
+    property color plasmaColors: Color.rgba(1, 1, 0, 0.615503)
     // The scale of the plasma waves. Practical range is between 0.0 and 1.0. The default value is 0.2.
     property real plasmaScale: 0.269301
     // This property defines the change factor for how the value of each pixel color channel is altered.
@@ -26,19 +26,19 @@ Item {
     // This property defines the maximum input level for each color channel. It sets the white-point, all pixels having higher value than this property are rendered as white (per color channel). Decreasing the value lightens the light areas.
     //
     // The value ranges from "#ffffffff" to "#00000000". By default, the property is set to "#ffffffff" (no change).
-    property color levelAdjustMaximumInput: Qt.rgba(0.667582, 0.600183, 0.597116, 1)
+    property color levelAdjustMaximumInput: Color.rgba(0.667582, 0.600183, 0.597116, 1)
     // This property defines the maximum output level for each color channel. Decreasing the value darkens the light areas, reducing the contrast.
     //
     // The value ranges from "#ffffffff" to "#00000000". By default, the property is set to "#ffffffff" (no change).
-    property color levelAdjustMaximumOutput: Qt.rgba(1, 1, 1, 1)
+    property color levelAdjustMaximumOutput: Color.rgba(1, 1, 1, 1)
     // This property defines the minimum input level for each color channel. It sets the black-point, all pixels having lower value than this property are rendered as black (per color channel). Increasing the value darkens the dark areas.
     //
     // The value ranges from "#00000000" to "#ffffffff". By default, the property is set to "#00000000" (no change).
-    property color levelAdjustMinimumInput: Qt.rgba(0, 0, 0, 0)
+    property color levelAdjustMinimumInput: Color.rgba(0, 0, 0, 0)
     // This property defines the minimum output level for each color channel. Increasing the value lightens the dark areas, reducing the contrast.
     //
     // The value ranges from "#00000000" to "#ffffffff". By default, the property is set to "#00000000" (no change).
-    property color levelAdjustMinimumOutput: Qt.rgba(0, 0, 0, 0)
+    property color levelAdjustMinimumOutput: Color.rgba(0, 0, 0, 0)
     required property url downloadBase
 
     FrameAnimation {

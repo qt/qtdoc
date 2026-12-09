@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR BSD-3-Clause
 pragma ComponentBehavior: Bound
 
-import QtQuick 2.15
-import QtQuick.Controls 2.15
+import QtQuick
+import QtQuick.Controls
 import StocQt
 import QtQuick.Layouts
 import "components"
@@ -353,7 +353,7 @@ Rectangle {
             }
             dim: true
             Overlay.modal: Rectangle {
-               color: Qt.rgba(0,0,0,0.8)
+               color: Color.rgba(0, 0, 0, 0.8)
             }
 
             Search {

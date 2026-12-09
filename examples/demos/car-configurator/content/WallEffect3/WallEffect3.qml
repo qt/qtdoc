@@ -16,9 +16,9 @@ Item {
     // The levels of details for the electic clouds. Bigger value means more detailed rending which also requires more processing power. The default value is 6 and practical range is between 1 and 10.
     property int electricCloudLevels: 5
     // The color used for the clouds. Alpha channel defines the amount of opacity this effect has.
-    property color electricCloudColor: Qt.rgba(0.499001, 0.532998, 0.919005, 1)
+    property color electricCloudColor: Color.rgba(0.499001, 0.532998, 0.919005, 1)
     // Defines color of the light. The default value is white (1.0, 1.0, 1.0, 1.0).
-    property color lightColor: Qt.rgba(1, 1, 1, 1)
+    property color lightColor: Color.rgba(1, 1, 1, 1)
     required property url downloadBase
 
     FrameAnimation {
