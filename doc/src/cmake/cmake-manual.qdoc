@@ -310,10 +310,12 @@
     \skipto add_library
     \printto target_link_libraries
 
-    The
+    The \l qt_add_library() command creates the library \c{businesslogic}. It
+    wraps CMake's
     \l{https://cmake.org/cmake/help/latest/command/add_library.html}{add_library}
-    command creates the library \c{businesslogic}. Later, we will let the
-    application link against this target.
+    command and also handles finalization of the target, so we use it instead
+    of calling \c add_library directly. Later, we will let the application link
+    against this target.
 
     The \c STATIC keyword denotes a static library. If we wanted to create a
     shared or dynamic library, we would use the \c SHARED keyword.
