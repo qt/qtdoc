@@ -17,9 +17,14 @@
 
   \section1 Supported Architectures and VxWorks Releases
 
-  Qt 6.8 is verified on VxWorks 24.03.
+  Qt 6.8 is verified on VxWorks 24.03 and 25.03.
 
-  Supported architectures:
+  Supported architectures on VxWorks 24.03:
+  \list
+    \li ARM-v7—Tested on BD-SL-i.MX6. BSP used: fsl_imx6
+  \endlist
+
+  Supported architectures on VxWorks 25.03:
   \list
     \li ARM-v7—Tested on BD-SL-i.MX6. BSP used: fsl_imx6
     \li x86_64—Tested on Intel NUC6i3SYH. BSP used: itl_generic
@@ -1087,17 +1092,69 @@
   cmake --build . --parallel
   \endcode
 
-  \section1 Running Qt Applications
+  \section1 Setting environment variables
 
-  The following example shows how to start an application when Qt 6 is built using
-  shared libraries. With a statically built Qt 6, you don't need to use the
-  \c LD_LIBRARY_PATH environment variable for the Qt libraries, but it needs to point
-  to the location of VxWorks shared libraries (for example libc and OpenGL ES 2.0).
-  It is not needed for Qt 6 static libraries.
+  \table
+    \header
+        \li Variable
+        \li Description
+    \row
+        \li QT_QPA_FONTDIR
+        \li Path to the fonts.
+    \row
+        \li QT_QPA_EGLFS_FB
+        \li Path to the framebuffer device.
+    \row
+        \li LD_LIBRARY_PATH
+        \li Path to dynamic libraries.
+    \row
+        \li ICU_DATA
+        \li Path to ICU data.
+    \row
+        \li QT_QPA_EGLFS_INTEGRATION
+        \li Eglfs integration, \c {eglfs_viv} or \c {eglfs_kms}.
+    \row
+        \li QT_QPA_EGLFS_KMS_CONFIG
+        \li Path to kms.conf.
+   \endtable
+
+  \note If QML disk cache doesn't work; disable it with the following variable
+  to prevent the startup from becoming slower:
+  \c {QML_DISABLE_DISK_CACHE}.
+
+  Example to set environment variables in a startup script:
 
   \badcode
-  putenv "LD_LIBRARY_PATH=/sd0:1/lib"
-  cd "/sd0:1"
+  putgenv("QT_QPA_FONTDIR=/bd0a/fonts")
+  putgenv("QT_QPA_EGLFS_FB=/dev/fb0")
+  putgenv("LD_LIBRARY_PATH=/bd0a/lib/gfx;/bd0a/lib/llvm;/bd0a/lib/icu")
+  putgenv("ICU_DATA=/bd0a/icu/icudt73l.dat")
+  putgenv("QT_QPA_EGLFS_INTEGRATION=eglfs_kms")
+  putgenv("QT_QPA_EGLFS_FB=/dev/fb0")
+  putgenv("QT_QPA_EGLFS_KMS_CONFIG=/bd0a/kms.conf")
+  putgenv("QML_DISABLE_DISK_CACHE=1")
+  \endcode
+
+  The \c {kms.conf} file for the Intel KabyLake device can look like this, for example:
+
+  \badcode
+  {
+    "device": "/dev/dri/card0",
+    "hwcursor": false,
+    "pbuffers": true,
+    "outputs": [
+      {
+        "name": "DP",
+        "mode": "1920x1080"
+      }
+    ]
+  }
+  \endcode
+
+  \section1 Running Qt Applications
+
+  The following example shows how to start an application using VxWorks \c {rtpSp} command:
+  \badcode
   rtpSp("<Qt 6_app>", 200, 0x100000, 0, 0x01000000)
   \endcode
 

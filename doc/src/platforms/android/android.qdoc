@@ -229,6 +229,8 @@
 
     \section4 Linux
 
+    \target emulator dependencies
+
     The following dependencies are needed for using tools such as \c adb or \c gdb which
     can be used by Qt Creator:
 
@@ -236,8 +238,9 @@
     sudo apt-get install libstdc++6 libncurses5
     \endcode
 
-    \target emulator dependencies
-    To run the Android emulator, the following dependencies are also necessary:
+    \note Hardware acceleration is required for acceptable Android emulator performance.
+    Without it, the emulator uses software CPU emulation, which runs extremely slowly.
+    See \l{Android: Emulator Acceleration} for more information.
 
     \section3 Testing the Setup
 
@@ -360,10 +363,6 @@
         \li Android 12 (API 31)
         \li armv7, arm64_v8a
         \li Mobile
-    \row \li \l{Samsung Galaxy Tab S4}
-        \li Android 10 (API 29)
-        \li armv7, arm64_v8a
-        \li Tablet
     \row \li \l{Nothing Phone 1}
        \li Android 14 [UP1A.231005.007] (API 34)
        \li arm64_v8a
@@ -388,6 +387,10 @@
        \li Android 15 (API 35)
        \li arm64_v8a
        \li Tablet
+    \row \li \l{Pixel 8}
+        \li Android 16 [BP2A.250805.005] (API 36)
+        \li arm64_v8a
+        \li Mobile
     \endtable
 
     \note The above table is accurate at the time of this Qt patch release only.
