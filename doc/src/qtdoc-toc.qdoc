@@ -29,6 +29,7 @@
                 \endlist
             \li \l {All Functions and Macros}
             \li \l {All Modules}{All Qt Modules}
+            \li \l {Tools and utilities}
         \endlist
     \li \l {Getting Started with Qt}{Getting Started}
         \list
@@ -49,13 +50,26 @@
             \li \l {Mobile Development}
             \li \l {Tools for Qt Quick UIs}
             \li \l {Create Your First Applications}
+                \list
+                    \li \l {Getting Started programming with Qt Quick: An Alarm Application}
+                           {Qt Quick: Alarm Application Tutorial}
+                \endlist
             \li \l {Qt Examples And Tutorials}{Examples And Tutorials}
+                \list
+                    \li \l {Document Viewer}
+                    \li \l {Media Player}
+                    \li \l {Window Hosting Example}
+                    \li \l {Qt Quick Demos}
+                        \generatelist qtquickdemos
+                \endlist
             \li \l {Explore Qt}
         \endlist
     \li \l {Qt Releases}{Releases}
         \list
             \li \l {What's new in Qt 6}
                 \generatelist [descending] whatsnewqt6
+            \li \l {New Classes and Functions in Qt 6}
+                \generatelist [descending] whatsnewqt6-api
             \li \l {Known Issues}
         \endlist
     \li \l {Qt Licensing}{Licensing}
@@ -65,6 +79,9 @@
             \li \l {Android GNU C++ Run-time Licensing}
             \li \l {GNU Free Documentation License (FDL)}
             \li \l {GNU General Public License (GPL)}
+                \list
+                    \li \l {Qt GPL exception 1.0}
+                \endlist
             \li \l {GNU Lesser General Public License (LGPL)}
             \li \l {The QtEntryPoint Library}
             \li \l {Macros for Building with CMake}
@@ -73,6 +90,7 @@
             \li \l {License Changes}
             \li \l {Software Bill of Materials}
             \li \l {Trademarks}
+            \li \l {Export Control of Qt Framework and Tools}
             \li \l {Qt for Education}
                 \list
                     \li \l {Qt Edu resources}
@@ -101,6 +119,9 @@
                     \li \l {Qt for Linux - Specific Issues}{Specific issues}
                     \li \l {Enterprise Qt Debian Packages}
                     \li \l {Wayland and Qt}
+                        \list
+                            \li \l {Qt for Wayland Requirements}
+                        \endlist
                     \li \l {Qt Packaging Recommendations}
                 \endlist
             \li \l {Qt for \macos}
@@ -129,6 +150,9 @@
                     \li \l {Deploying an Application on Android}
                     \li \l {Publishing to Google Play}
                     \li \l {Third-party Android Libraries}{Using third-party libraries}
+                    \li \l {Using Play Feature Delivery}
+                    \li \l {Implementing a splash screen with Qt on Android}
+                    \li \l {Implementing a splash screen with Qt Quick on Android}
                 \endlist
             \li \l {Qt for iOS}
                 \list
@@ -250,6 +274,7 @@
                 \list
                     \li \l {Changes to Qt Modules in Qt 6}
                     \li \l {Changes to Qt Extras Modules}
+                    \li \l {Build System Changes in Qt 6}
                     \li \l {Porting C++ Applications to Qt 6 using Clazy checks}
                     \li \l {Porting Qt 3D to Qt Quick 3D: A Migration Guide}{Migrating from Qt 3D to Qt Quick 3D}
                 \endlist
