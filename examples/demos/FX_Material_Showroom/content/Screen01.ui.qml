@@ -47,7 +47,6 @@ Rectangle {
                     visible: layout.dotBtns.sceneState === 0
                     DirectionalLight {
                         visible: true
-                        shadowBias: 0.02
                         shadowMapQuality: Light.ShadowMapQualityHigh
                         shadowFilter: 5
                         shadowMapFar: 5000
@@ -63,7 +62,6 @@ Rectangle {
                         x: -6
                         y: -6
                         z: -6
-                        shadowBias: 0.02
                         shadowFilter: 5
                         shadowMapFar: 5000
                         eulerRotation.y: 178.69228
@@ -81,7 +79,6 @@ Rectangle {
                     visible: layout.dotBtns.sceneState === 2
                     DirectionalLight {
                         shadowMapFar: 5000
-                        shadowBias: 0.02
                         shadowMapQuality: Light.ShadowMapQualityHigh
                         eulerRotation.y: 25.32839
                         brightness: 0.5
