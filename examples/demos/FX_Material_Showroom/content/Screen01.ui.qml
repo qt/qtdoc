@@ -111,15 +111,13 @@ Rectangle {
                 y: 4
             }
 
-            Model {
+            Node {
                 id: studioFloor
                 y: -1
                 visible: layout.dotBtns.sceneState === 1
                 opacity: 1
-                source: "#Rectangle"
                 eulerRotation.z: 0
                 eulerRotation.x: -90
-                materials: [floorMat]
                 eulerRotation.y: 0
                 scale.y: 35
                 scale.z: 35
@@ -265,7 +263,6 @@ Rectangle {
                     boxSize.y: 2000
                 }
                 scale.x: 35
-                receivesReflections: true
             }
 
             Node {
@@ -1120,46 +1117,6 @@ Rectangle {
             property real sssScale: 2
             shadingMode: CustomMaterial.Shaded
             objectName: "New Material"
-        }
-
-        CustomMaterial {
-            id: floorMat
-            fragmentShader: "shaders/floor.frag"
-            destinationBlend: CustomMaterial.NoBlend
-            depthDrawMode: Material.OpaqueOnlyDepthDraw
-            vertexShader: "shaders/floor.vert"
-            sourceBlend: CustomMaterial.NoBlend
-            cullMode: Material.BackFaceCulling
-            property color baseColor: "#ffffff"
-            property color subsurfaceColor: "#fcdfc8"
-            property real specular: 0
-            property real density: 1
-            property real opacity: 1
-            property real roughness: 0.0
-            property real clearcoat: 1
-            property real metalness: 0.0
-            property real sssDistortion: 0.0
-            property real sssPower: 10
-            property real sssScale: 2
-            property vector2d aoMaskScale: Qt.vector2d(0.9, 0.9)
-            property vector2d aoMaskPos: Qt.vector2d(0.01, 0.01)
-            shadingMode: CustomMaterial.Shaded
-            objectName: "New Material"
-
-            property color aoMask: "#0000ff"
-            property TextureInput aoTexture: aoTexInput
-            TextureInput {
-                id: aoTexInput
-                texture: aoTex
-                enabled: true
-            }
-
-            Texture {
-                id: aoTex
-                source: "file:content/images/AOBake.png"
-                mipFilter: Texture.Linear
-                generateMipmaps: true
-            }
         }
 
         CustomMaterial {
