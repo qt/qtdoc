@@ -16,12 +16,12 @@ qt_standard_project_setup(REQUIRES 6.10)
 
 set(QT_ANDROID_GRADLE_MULTI_MODULE ON)
 
-qt6_add_executable(${target_name}
+qt_add_executable(${target_name}
     main.cpp
     storeloader/playstoreloader.cpp storeloader/playstoreloader.h
 )
 
-qt6_add_qml_module(${target_name}
+qt_add_qml_module(${target_name}
     URI ${target_uri}
     VERSION 1.0
     QML_FILES
@@ -44,7 +44,7 @@ qt_add_android_dynamic_feature_java_source_dirs(${target_name}
     SOURCE_DIRS "${CMAKE_CURRENT_SOURCE_DIR}/storeloader/java")
 
 #! [Enable Feature Delivery]
-qt6_add_android_dynamic_features(${target_name}
+qt_add_android_dynamic_features(${target_name}
     FEATURE_TARGETS fdwintermapmodule)
 #! [Enable Feature Delivery]
 

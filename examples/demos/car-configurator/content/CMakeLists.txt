@@ -1,5 +1,5 @@
 qt_add_library(CarConfiguratorContent STATIC)
-qt6_add_qml_module(CarConfiguratorContent
+qt_add_qml_module(CarConfiguratorContent
     URI "content"
     RESOURCE_PREFIX "/qt/qml"
     QML_FILES

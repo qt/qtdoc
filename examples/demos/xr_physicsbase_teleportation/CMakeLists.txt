@@ -19,14 +19,14 @@ set_target_properties(${PROJECT_NAME} PROPERTIES
     MACOSX_BUNDLE TRUE
 )
 
-target_link_libraries(${PROJECT_NAME} PUBLIC
-    Qt::Core
-    Qt::Gui
-    Qt::Quick
-    Qt::Quick3D
-    Qt::Quick3DPhysics
-    Qt::Quick3DXr
-    Qt::Multimedia
+target_link_libraries(${PROJECT_NAME} PRIVATE
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Quick
+    Qt6::Quick3D
+    Qt6::Quick3DPhysics
+    Qt6::Quick3DXr
+    Qt6::Multimedia
 )
 
 set(qml_singletons
