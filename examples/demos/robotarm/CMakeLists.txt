@@ -14,10 +14,10 @@ qt_add_resources(RobotArmApp "configuration"
         qtquickcontrols2.conf
 )
 
-target_link_libraries(RobotArmApp PUBLIC
-    Qt::Core
-    Qt::Gui
-    Qt::Quick
+target_link_libraries(RobotArmApp PRIVATE
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Quick
 )
 
 add_subdirectory(Backend)

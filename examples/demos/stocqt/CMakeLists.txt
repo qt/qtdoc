@@ -181,7 +181,7 @@ set (data_resource_files
     "data/quotes.json"
 )
 
-qt6_add_resources(appStocQt "data"
+qt_add_resources(appStocQt "data"
     PREFIX "/"
     FILES
         ${data_resource_files}

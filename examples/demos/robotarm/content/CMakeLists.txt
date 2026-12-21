@@ -2,7 +2,7 @@
 ### Do not change
 
 qt_add_library(robotarm_content STATIC)
-qt6_add_qml_module(robotarm_content
+qt_add_qml_module(robotarm_content
     URI "content"
     DEPENDENCIES
         TARGET RobotArm

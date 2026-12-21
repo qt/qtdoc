@@ -7,7 +7,7 @@ set_source_files_properties(Constants.qml
         QT_QML_SINGLETON_TYPE true
 )
 
-qt6_add_qml_module(RobotArm
+qt_add_qml_module(RobotArm
         URI "RobotArm"
         QML_FILES
             Constants.qml
