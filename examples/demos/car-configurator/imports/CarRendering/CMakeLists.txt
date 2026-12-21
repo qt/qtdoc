@@ -4,7 +4,7 @@ set_source_files_properties(Constants.qml
 )
 
 qt_add_library(CarRendering STATIC)
-qt6_add_qml_module(CarRendering
+qt_add_qml_module(CarRendering
     URI "CarRendering"
     RESOURCE_PREFIX "/qt/qml"
     QML_FILES

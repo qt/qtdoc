@@ -3,7 +3,7 @@
 
 qt_add_library(stocqt_content STATIC)
 
-qt6_add_qml_module(
+qt_add_qml_module(
     stocqt_content
     URI
     "content"

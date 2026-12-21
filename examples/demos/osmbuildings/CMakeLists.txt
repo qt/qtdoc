@@ -4,9 +4,9 @@
 cmake_minimum_required(VERSION 3.16)
 project(OSMBuildings LANGUAGES CXX)
 
-set(CMAKE_AUTOMOC ON)
-
 find_package(Qt6 REQUIRED COMPONENTS Core Gui Quick Quick3D Positioning)
+
+qt_standard_project_setup()
 
 qt_add_executable(osmbuildings
     main.cpp

@@ -2,7 +2,7 @@
 #SPDX-License-Identifier: LicenseRef-Qt-Commercial OR BSD-3-Clause
 
 qt_add_library(CustomControls STATIC)
-qt6_add_qml_module(CustomControls
+qt_add_qml_module(CustomControls
     URI "CustomControls"
     DEPENDENCIES
         TARGET ToDoList

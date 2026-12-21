@@ -8,11 +8,11 @@
 cmake_minimum_required(VERSION 3.16)
 project(InAppPurchasingDemo LANGUAGES CXX)
 
-set(CMAKE_AUTOMOC ON)
-
 set(OUTPUT_DIRECTORY "${INSTALL_EXAMPLESDIR}/demos/hangman")
 
 find_package(Qt6 REQUIRED COMPONENTS Concurrent Core Gui Qml Quick QuickControls2)
+
+qt_standard_project_setup()
 
 qt_add_executable(hangman
     MANUAL_FINALIZATION
