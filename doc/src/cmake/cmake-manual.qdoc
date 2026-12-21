@@ -94,10 +94,10 @@
 
     \printuntil find_package(
 
-    This tells CMake to look up Qt 6 and make the \c Core module available.
-    There is no point in continuing if \c{CMake} cannot locate the module, so we
-    do set the \c{REQUIRED} flag to let CMake abort in this case. For more
-    information, see \l{Making Qt available in CMake projects}.
+    This tells CMake to look up Qt 6.12 or newer and make the \c Core module
+    available. There is no point in continuing if \c{CMake} cannot locate the
+    module, so we do set the \c{REQUIRED} flag to let CMake abort in this case.
+    For more information, see \l{Making Qt available in CMake projects}.
 
     If successful, the module will set some CMake variables documented in
     \l{Module variables}. It furthermore imports the \c{Qt6::Core} target
@@ -107,6 +107,11 @@
 
     The \l qt_standard_project_setup() command sets
     project-wide defaults for a typical Qt application.
+
+    The \c{REQUIRES 6.12} argument sets all \l{Qt CMake policies} that Qt
+    versions up to and including 6.12 introduce to \c{NEW}. This way, the
+    project uses the current behavior of Qt's CMake API instead of the behavior
+    that Qt keeps for compatibility with older projects.
 
     Among other things, this command sets the \c{CMAKE_AUTOMOC} variable to
     \c{ON}, which instructs CMake to automatically set up rules so that Qt's
@@ -237,8 +242,8 @@
     set(CMAKE_CXX_STANDARD 17)
     set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-    find_package(Qt6 REQUIRED COMPONENTS Widgets)
-    qt_standard_project_setup()
+    find_package(Qt6 6.12 REQUIRED COMPONENTS Widgets)
+    qt_standard_project_setup(REQUIRES 6.12)
 
     add_subdirectory(src/app)
     \endcode
@@ -489,14 +494,12 @@
     Quick depends on, like \c Qt6Qml, which defines the \l qt_add_qml_module()
     {qt_add_qml_module()} command we use below.
 
-    We also require Qt 6.5 or newer.
-
     \printline qt_standard_project_setup
 
-    The \l qt_standard_project_setup() command sets
-    project-wide defaults for a typical Qt application. By adding \c {REQUIRES 6.5},
-    we enable the policy \l{QTP0001}, which defines a default resource prefix for QML
-    modules created by \l qt_add_qml_module().
+    As in the console application, \c{REQUIRES 6.12} sets all
+    \l{Qt CMake policies} up to Qt 6.12 to \c{NEW}. This includes the policy
+    \l{QTP0001}, which defines a default resource prefix for QML modules created
+    by \l qt_add_qml_module().
 
     \skipto qt_add_qml_module(
     \dots
@@ -547,8 +550,8 @@
     set(CMAKE_CXX_STANDARD 17)
     set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-    find_package(Qt6 REQUIRED COMPONENTS Qml)
-    qt_standard_project_setup(REQUIRES 6.5)
+    find_package(Qt6 6.12 REQUIRED COMPONENTS Qml)
+    qt_standard_project_setup(REQUIRES 6.12)
 
     add_subdirectory(example/mylib)
     \endcode
