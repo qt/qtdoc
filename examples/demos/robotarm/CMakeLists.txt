@@ -2,10 +2,10 @@ cmake_minimum_required(VERSION 3.16)
 
 project(RobotArm LANGUAGES CXX)
 
-set(CMAKE_INCLUDE_CURRENT_DIR ON)
-
 find_package(Qt6 REQUIRED COMPONENTS Gui Qml Quick Quick3D)
+
 qt_standard_project_setup(REQUIRES 6.8)
+
 qt_add_executable(RobotArmApp src/main.cpp)
 
 qt_add_resources(RobotArmApp "configuration"
